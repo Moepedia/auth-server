@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GrowLite Control Panel</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="login-view" class="auth-shell">
+    <form id="login-form" class="card auth-card">
+      <div class="brand-row">
+        <div class="brand-mark">GL</div>
+        <div>
+          <h1>GrowLite Control</h1>
+          <p class="muted">Kelola akun Discord &amp; akses APK</p>
+        </div>
+      </div>
+
+      <label class="field">
+        <span>Password Admin</span>
+        <input id="admin-password" type="password" autocomplete="current-password" placeholder="Masukkan ADMIN_PASSWORD" required />
+      </label>
+
+      <div id="login-error" class="alert error hidden"></div>
+
+      <button type="submit" class="btn primary full" id="login-btn">Masuk Panel</button>
+    </form>
+  </div>
+
+  <div id="dashboard-view" class="app-shell hidden">
+    <header class="topbar">
+      <div class="brand-row">
+        <div class="brand-mark sm">GL</div>
+        <div>
+          <h1>GrowLite Control Panel</h1>
+          <p class="muted" id="db-provider-label">Database: memuat...</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="refresh-btn" class="btn secondary" type="button">Refresh</button>
+        <button id="logout-btn" class="btn ghost" type="button">Keluar</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="stats-grid" aria-label="Ringkasan akun">
+        <div class="card stat-card">
+          <span class="stat-label">Total Akun</span>
+          <strong class="stat-value" id="stat-total">0</strong>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">Aktif</span>
+          <strong class="stat-value ok" id="stat-active">0</strong>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">Banned / Nonaktif</span>
+          <strong class="stat-value bad" id="stat-banned">0</strong>
+        </div>
+      </section>
+
+      <section class="card panel">
+        <div class="toolbar">
+          <input id="search-input" class="search-input" type="search" placeholder="Cari Discord ID, username, atau tag..." />
+          <div class="filter-group" role="tablist" aria-label="Filter status">
+            <button type="button" class="chip active" data-status="all">Semua</button>
+            <button type="button" class="chip" data-status="active">Aktif</button>
+            <button type="button" class="chip" data-status="banned">Banned</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="accounts-table">
+            <thead>
+              <tr>
+                <th>Akun</th>
+                <th>Discord ID</th>
+                <th>Status</th>
+                <th>Dibuat</th>
+                <th>Login Terakhir</th>
+                <th class="right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="accounts-tbody">
+              <tr><td colspan="6" class="empty">Memuat data akun...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Reset Password Modal -->
+  <div id="reset-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <form id="reset-form" class="card modal-card">
+      <h2 id="reset-title">Reset Password Akun</h2>
+      <p class="muted" id="reset-target-label"></p>
+      <label class="field">
+        <span>Password Baru (min. 6 karakter)</span>
+        <input id="reset-new-password" type="password" minlength="6" maxlength="72" placeholder="Password baru" required />
+      </label>
+      <div class="modal-actions">
+        <button type="button" id="reset-cancel-btn" class="btn ghost">Batal</button>
+        <button type="submit" class="btn primary">Simpan</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

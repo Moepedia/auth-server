@@ -1,0 +1,21 @@
+{
+  "name": "growlite-auth-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Discord bot (/register) and REST Auth API backed by Supabase or SQLite for GrowLite",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "deploy-commands": "node src/deploy-commands.js",
+    "test": "node --test tests/auth.test.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "discord.js": "^14.21.0",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0"
+  }
+}

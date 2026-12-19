@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+node_modules/
+data/
+tests/
+*.db
+*.db-shm
+*.db-wal
+README.md
