@@ -20,8 +20,8 @@ const net = require("net");
 const dgram = require("dgram");
 const https = require("https");
 
-const TOKEN = process.env.RELAY_TOKEN ||
-  "b98e4790acf08a1ae3ae99f2470779b43c7f584581275cba";
+const TOKEN = process.env.RELAY_TOKEN || "";
+if (!TOKEN) { console.log("RELAY_TOKEN belum di-set"); process.exit(1); }
 const MAX_FRAME = 4 * 1024 * 1024;
 const MAX_CONNS = 32;
 const MAX_FLOWS = 64;
