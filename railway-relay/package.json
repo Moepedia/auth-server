@@ -1,0 +1,1 @@
+{"main":"relay.js","name":"growlite-relay","private":true,"scripts":{"start":"node relay.js"},"version":"1.0.0"}
