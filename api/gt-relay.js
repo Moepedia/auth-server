@@ -25,7 +25,7 @@
 // - NOL logging: tidak ada console.log di file ini; body, cookie, password,
 //   dan ltoken tidak pernah dicatat atau di-echo di pesan error.
 // - Batas: body request terdekode maks 1 MiB, body respon maks 3 MiB,
-//   timeout upstream 20 detik, rate limit best-effort per IP.
+//   timeout upstream 50 detik, rate limit best-effort per IP.
 // - Wajib header klien app: X-GrowLite-Relay: 1.
 
 // Host persis + subdomain *.growtopia1.com / *.growtopia2.com (kontrak app).
@@ -42,7 +42,7 @@ function isAllowedHost(hostname) {
 const ALLOWED_METHODS = new Set(["GET", "POST", "HEAD", "PUT", "PATCH", "DELETE"]);
 const MAX_REQUEST_BODY_BYTES = 1024 * 1024; // 1 MiB terdekode
 const MAX_RESPONSE_BODY_BYTES = 3 * 1024 * 1024; // 3 MiB (base64 ~4 MiB < limit Vercel 4.5 MiB)
-const UPSTREAM_TIMEOUT_MS = 20_000;
+const UPSTREAM_TIMEOUT_MS = 50_000;
 const RATE_LIMIT_PER_MINUTE = 300;
 
 // Header yang tidak boleh diteruskan dari client (hop-by-hop, identitas
