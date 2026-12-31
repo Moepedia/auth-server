@@ -3,7 +3,7 @@
     "api/gt-relay.js": {
       "maxDuration": 60,
       "regions": [
-        "sin1"
+        "hnd1"
       ]
     }
   },
