@@ -1,7 +1,1 @@
-{
-  "version": 2,
-  "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index.js" },
-    { "source": "/health", "destination": "/api/index.js" }
-  ]
-}
+{"functions":{"api/gt-relay.js":{"maxDuration":30}},"rewrites":[{"destination":"/api/gt-relay.js","source":"/api/gt-relay"},{"destination":"/api/index.js","source":"/api/(.*)"},{"destination":"/api/index.js","source":"/health"}],"version":2}
