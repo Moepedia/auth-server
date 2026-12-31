@@ -19,19 +19,25 @@
 //   lewat relay lagi (cookie login tetap konsisten).
 //
 // Keamanan:
-// - Hanya https + hostname persis: login.growtopiagame.com,
-//   www.growtopia1.com, www.growtopia2.com. Port selain 443 ditolak,
+// - Hanya https + login.growtopiagame.com, *.growtopia1.com,
+//   *.growtopia2.com. Port selain 443 ditolak,
 //   kredensial di URL ditolak.
 // - NOL logging: tidak ada console.log di file ini; body, cookie, password,
 //   dan ltoken tidak pernah dicatat atau di-echo di pesan error.
 // - Batas: body request terdekode maks 1 MiB, body respon maks 3 MiB,
 //   timeout upstream 20 detik, rate limit best-effort per IP.
+// - Wajib header klien app: X-GrowLite-Relay: 1.
 
-const ALLOWED_HOSTS = new Set([
-  "login.growtopiagame.com",
-  "www.growtopia1.com",
-  "www.growtopia2.com",
-]);
+// Host persis + subdomain *.growtopia1.com / *.growtopia2.com (kontrak app).
+function isAllowedHost(hostname) {
+  return (
+    hostname === "login.growtopiagame.com" ||
+    hostname === "growtopia1.com" ||
+    hostname.endsWith(".growtopia1.com") ||
+    hostname === "growtopia2.com" ||
+    hostname.endsWith(".growtopia2.com")
+  );
+}
 
 const ALLOWED_METHODS = new Set(["GET", "POST", "HEAD", "PUT", "PATCH", "DELETE"]);
 const MAX_REQUEST_BODY_BYTES = 1024 * 1024; // 1 MiB terdekode
@@ -108,7 +114,7 @@ function parseTargetUrl(raw) {
     return null;
   }
   if (url.protocol !== "https:") return null;
-  if (!ALLOWED_HOSTS.has(url.hostname)) return null;
+  if (!isAllowedHost(url.hostname)) return null;
   if (url.username || url.password) return null;
   if (url.port && url.port !== "443") return null;
   return url;
@@ -186,6 +192,10 @@ async function handler(req, res) {
     return fail(res, 405, "METHOD_NOT_ALLOWED");
   }
 
+  if (String(req.headers["x-growlite-relay"] || "") !== "1") {
+    return fail(res, 403, "RELAY_HEADER_REQUIRED");
+  }
+
   const clientIp =
     String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
   if (!checkRateLimit(clientIp)) {
@@ -256,5 +266,5 @@ module.exports._test = {
   parseTargetUrl,
   buildForwardHeaders,
   decodeBodyBase64,
-  ALLOWED_HOSTS,
+  isAllowedHost,
 };

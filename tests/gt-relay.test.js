@@ -12,6 +12,10 @@ test("allowlist host https saja", () => {
   assert.equal(_test.parseTargetUrl("https://user:pass@login.growtopiagame.com/"), null);
   assert.equal(_test.parseTargetUrl("https://login.growtopiagame.com:8443/"), null);
   assert.equal(_test.parseTargetUrl("bukan-url"), null);
+  assert.ok(_test.parseTargetUrl("https://api.growtopia1.com/x"));
+  assert.ok(_test.parseTargetUrl("https://growtopia2.com/x"));
+  assert.equal(_test.parseTargetUrl("https://evilgrowtopia1.com/x"), null);
+  assert.equal(_test.parseTargetUrl("https://growtopia1.com.evil.com/x"), null);
 });
 
 test("header berbahaya dibuang, cookie/UA diteruskan", () => {

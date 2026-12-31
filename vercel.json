@@ -1,1 +1,25 @@
-{"functions":{"api/gt-relay.js":{"maxDuration":30}},"rewrites":[{"destination":"/api/gt-relay.js","source":"/api/gt-relay"},{"destination":"/api/index.js","source":"/api/(.*)"},{"destination":"/api/index.js","source":"/health"}],"version":2}
+{
+  "functions": {
+    "api/gt-relay.js": {
+      "maxDuration": 30,
+      "regions": [
+        "sin1"
+      ]
+    }
+  },
+  "rewrites": [
+    {
+      "destination": "/api/gt-relay.js",
+      "source": "/api/gt-relay"
+    },
+    {
+      "destination": "/api/index.js",
+      "source": "/api/(.*)"
+    },
+    {
+      "destination": "/api/index.js",
+      "source": "/health"
+    }
+  ],
+  "version": 2
+}
